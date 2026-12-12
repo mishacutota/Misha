@@ -1,3 +1,5 @@
-// Replace this file with the file you download from the site
-// ("Скачать content.js" in edit mode), then upload it to GitHub.
+// This file is replaced automatically: in edit mode press "Папка" (Folder),
+// pick the site folder once, and the site writes your content here.
+// You can also download this file from the site ("Скачать content.js")
+// and upload it to GitHub.
 window.SITE_CONTENT = null;

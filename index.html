@@ -64,6 +64,8 @@
         <div class="work-actions">
           <button id="editToggle" class="btn btn-ghost" type="button" aria-pressed="false">Редактировать</button>
           <button id="addBtn" class="btn btn-solid" type="button" hidden data-i18n="add">Добавить</button>
+          <button id="folderBtn" class="btn btn-ghost" type="button" hidden data-i18n="folderButton">Папка</button>
+          <button id="profileBtn" class="btn btn-ghost" type="button" hidden data-i18n="profileButton">Профиль</button>
           <button id="githubBtn" class="btn btn-ghost" type="button" hidden data-i18n="github">GitHub</button>
         </div>
       </div>
@@ -232,6 +234,25 @@
       <div class="dialog-actions">
         <button id="ghCancel" class="btn btn-ghost" type="button" data-i18n="cancel">Отмена</button>
         <button class="btn btn-solid" type="submit" data-i18n="ghConnect">Проверить и сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="profileDialog" class="dialog">
+    <form id="profileForm" autocomplete="off">
+      <h2 data-i18n="profileTitle">Профиль</h2>
+      <p class="dialog-text" data-i18n="profileHint">Имя и подпись сохранятся в файле content.js.</p>
+      <label class="field">
+        <span data-i18n="fieldName">Имя</span>
+        <input id="pName" type="text" maxlength="60" placeholder="Misha Cutora">
+      </label>
+      <label class="field">
+        <span data-i18n="fieldLead">Подпись под именем</span>
+        <textarea id="pLead" rows="3" maxlength="200"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button id="profileCancelBtn" class="btn btn-ghost" type="button" data-i18n="cancel">Отмена</button>
+        <button class="btn btn-solid" type="submit" data-i18n="save">Сохранить</button>
       </div>
     </form>
   </dialog>

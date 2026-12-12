@@ -6,6 +6,10 @@
   const LINKS_KEY = 'mk-portfolio-links-v1';
   const UNLOCK_KEY = 'mk-portfolio-unlocked';
   const GH_KEY = 'mk-portfolio-github-v1';
+  const PROFILE_KEY = 'mk-portfolio-profile-v1';
+  const FS_DB = 'mk-portfolio-fs';
+  const FS_STORE = 'handles';
+  const FS_KEY = 'project';
   const PASSWORD_HASH = 'aa343676b23e4e6b8d118a70bf33f3f4e81bc9c2388327e1ee56e06ac19594b5';
   const TRANSLATE_API = 'https://api.mymemory.translated.net/get';
   const TABS = ['programs', 'designs', 'videos'];
@@ -52,6 +56,15 @@
       cancel: 'Отмена',
       confirmDelete: 'Удалить эту запись?',
       footer: '© 2026 Misha Cutora',
+      folderButton: 'Папка',
+      profileButton: 'Профиль',
+      profileTitle: 'Профиль',
+      profileHint: 'Имя и подпись сохранятся в файле content.js.',
+      fieldName: 'Имя',
+      fieldLead: 'Подпись под именем',
+      folderSaved: 'Сохранил в content.js',
+      folderError: 'Не сохранилось в папке:',
+      folderUnsupported: 'Нужен Chrome или Edge.',
       editLinks: 'Изменить ссылки',
       linksTitle: 'Ссылки',
       fieldDiscord: 'Discord',
@@ -131,6 +144,15 @@
       cancel: 'Cancel',
       confirmDelete: 'Delete this entry?',
       footer: '© 2026 Misha Cutora',
+      folderButton: 'Folder',
+      profileButton: 'Profile',
+      profileTitle: 'Profile',
+      profileHint: 'The name and tagline are saved to content.js.',
+      fieldName: 'Name',
+      fieldLead: 'Tagline',
+      folderSaved: 'Saved to content.js',
+      folderError: 'Folder save failed:',
+      folderUnsupported: 'Use Chrome or Edge.',
       editLinks: 'Edit links',
       linksTitle: 'Links',
       fieldDiscord: 'Discord',
@@ -210,6 +232,15 @@
       cancel: 'Скасувати',
       confirmDelete: 'Видалити цей запис?',
       footer: '© 2026 Misha Cutora',
+      folderButton: 'Папка',
+      profileButton: 'Профіль',
+      profileTitle: 'Профіль',
+      profileHint: 'Імʼя та підпис збережуться у файлі content.js.',
+      fieldName: 'Імʼя',
+      fieldLead: 'Підпис під імʼям',
+      folderSaved: 'Зберіг у content.js',
+      folderError: 'Не збереглося в папці:',
+      folderUnsupported: 'Потрібен Chrome або Edge.',
       editLinks: 'Змінити посилання',
       linksTitle: 'Посилання',
       fieldDiscord: 'Discord',
@@ -330,6 +361,13 @@
   const ghDisconnect = $('#ghDisconnect');
   const ghCancel = $('#ghCancel');
   const publishToast = $('#publishToast');
+  const folderBtn = $('#folderBtn');
+  const profileBtn = $('#profileBtn');
+  const profileDialog = $('#profileDialog');
+  const profileForm = $('#profileForm');
+  const pName = $('#pName');
+  const pLead = $('#pLead');
+  const profileCancelBtn = $('#profileCancelBtn');
 
   const state = {
     lang: 'ru',
@@ -340,7 +378,10 @@
 
   let items = loadItems();
   let links = loadLinks();
+  let profile = loadProfile();
   let gh = loadGh();
+  let dirHandle = null;
+  let folderTimer = 0;
   let editIndex = null;
   let publishing = false;
   let pendingPublish = false;
@@ -393,6 +434,13 @@
     };
   }
 
+  function normalizeProfile(raw) {
+    return {
+      name: raw && typeof raw.name === 'string' ? raw.name : '',
+      lead: raw && typeof raw.lead === 'string' ? raw.lead : '',
+    };
+  }
+
   function readItemsRaw(raw) {
     const result = {};
     for (const tab of TABS) {
@@ -423,6 +471,18 @@
     const site = window.SITE_CONTENT;
     if (site && site.links && typeof site.links === 'object') return normalizeLinks(site.links);
     return { ...DEFAULT_LINKS };
+  }
+
+  function loadProfile() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+      if (raw && typeof raw === 'object') return normalizeProfile(raw);
+    } catch (error) {
+      /* ignore broken storage */
+    }
+    const site = window.SITE_CONTENT;
+    if (site && site.profile && typeof site.profile === 'object') return normalizeProfile(site.profile);
+    return { name: '', lead: '' };
   }
 
   function loadSavedSettings() {
@@ -467,6 +527,16 @@
     } catch (error) {
       /* storage may be full or blocked */
     }
+    scheduleFolderWrite();
+  }
+
+  function saveProfile() {
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    } catch (error) {
+      /* storage may be full or blocked */
+    }
+    scheduleFolderWrite();
   }
 
   function saveSettings() {
@@ -483,6 +553,7 @@
     } catch (error) {
       /* storage may be full or blocked */
     }
+    scheduleFolderWrite();
   }
 
   function t(key) {
@@ -510,10 +581,25 @@
     document.documentElement.dataset.perf = state.perf;
   }
 
+  function applyProfile() {
+    if (profile.name) {
+      const nameEl = $('.hero-name');
+      if (nameEl) nameEl.textContent = profile.name;
+      const suffix = state.lang === 'en' ? 'portfolio' : state.lang === 'uk' ? 'портфоліо' : 'портфолио';
+      document.title = profile.name + ' — ' + suffix;
+    }
+    if (profile.lead) {
+      const leadEl = $('.hero-lead');
+      if (leadEl) leadEl.textContent = profile.lead;
+    }
+  }
+
   function syncEditMode() {
     document.body.classList.toggle('is-editing', state.editing);
     addBtn.hidden = !state.editing;
     githubBtn.hidden = !state.editing;
+    folderBtn.hidden = !state.editing;
+    profileBtn.hidden = !state.editing;
     editLinksBtn.hidden = !state.editing;
     editToggle.textContent = t(state.editing ? 'done' : 'edit');
     editToggle.setAttribute('aria-pressed', String(state.editing));
@@ -687,6 +773,7 @@
 
   function render() {
     applyLanguage();
+    applyProfile();
     renderTabs();
     renderGrid();
     renderSocials();
@@ -722,7 +809,138 @@
   }
 
   function contentScript() {
-    return 'window.SITE_CONTENT = ' + JSON.stringify({ items, links }, null, 2) + ';\n';
+    return 'window.SITE_CONTENT = ' + JSON.stringify({ profile, items, links }, null, 2) + ';\n';
+  }
+
+  function parseContentScript(text) {
+    const start = text.indexOf('{');
+    const end = text.lastIndexOf('}');
+    if (start < 0 || end <= start) return null;
+    try {
+      return JSON.parse(text.slice(start, end + 1));
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function applySiteContent(data) {
+    if (!data || typeof data !== 'object') return;
+    if (data.items && typeof data.items === 'object') items = readItemsRaw(data.items);
+    if (data.links && typeof data.links === 'object') links = normalizeLinks(data.links);
+    if (data.profile && typeof data.profile === 'object') profile = normalizeProfile(data.profile);
+  }
+
+  /* Local folder autosave (File System Access API) */
+
+  function folderSupported() {
+    return typeof window.showDirectoryPicker === 'function';
+  }
+
+  function fsDb() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) {
+        reject(new Error('no indexedDB'));
+        return;
+      }
+      const req = window.indexedDB.open(FS_DB, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(FS_STORE)) req.result.createObjectStore(FS_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function fsGet(key) {
+    try {
+      const db = await fsDb();
+      return await new Promise((resolve) => {
+        const req = db.transaction(FS_STORE, 'readonly').objectStore(FS_STORE).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    } catch (error) {
+      return null;
+    }
+  }
+
+  async function fsSet(key, value) {
+    try {
+      const db = await fsDb();
+      return await new Promise((resolve) => {
+        const tx = db.transaction(FS_STORE, 'readwrite');
+        tx.objectStore(FS_STORE).put(value, key);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    } catch (error) {
+      return false;
+    }
+  }
+
+  async function allowDir(handle, ask) {
+    if (!handle || typeof handle.queryPermission !== 'function') return false;
+    try {
+      if (await handle.queryPermission({ mode: 'readwrite' }) === 'granted') return true;
+      if (!ask) return false;
+      return await handle.requestPermission({ mode: 'readwrite' }) === 'granted';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  async function writeFolderContent(ask) {
+    if (!dirHandle) return false;
+    if (!(await allowDir(dirHandle, ask))) return false;
+    try {
+      const fileHandle = await dirHandle.getFileHandle('content.js', { create: true });
+      const writable = await fileHandle.createWritable();
+      await writable.write(contentScript());
+      await writable.close();
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  async function readFolderContent() {
+    if (!dirHandle) return null;
+    try {
+      const fileHandle = await dirHandle.getFileHandle('content.js');
+      const file = await fileHandle.getFile();
+      const text = await file.text();
+      return parseContentScript(text);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function scheduleFolderWrite() {
+    if (!dirHandle) return;
+    clearTimeout(folderTimer);
+    folderTimer = window.setTimeout(async () => {
+      const ok = await writeFolderContent(false);
+      if (ok) flashToast(t('folderSaved'), false);
+    }, 600);
+  }
+
+  async function initFolder() {
+    if (!folderSupported()) return;
+    const handle = await fsGet(FS_KEY);
+    if (!handle) return;
+    dirHandle = handle;
+    if (!(await allowDir(handle, false))) return;
+
+    let saved = false;
+    try {
+      saved = !!localStorage.getItem(ITEMS_KEY);
+    } catch (error) {
+      saved = false;
+    }
+    if (saved) return;
+
+    const data = await readFolderContent();
+    if (data) applySiteContent(data);
   }
 
   function toBase64(text) {
@@ -745,6 +963,16 @@
     return 'https://api.github.com/repos/'
       + encodeURIComponent(gh.owner) + '/'
       + encodeURIComponent(gh.repo) + '/contents/' + path;
+  }
+
+  function flashToast(text, isError) {
+    clearTimeout(toastTimer);
+    publishToast.hidden = false;
+    publishToast.className = 'toast' + (isError ? ' is-error' : ' is-ok');
+    publishToast.textContent = text;
+    toastTimer = window.setTimeout(() => {
+      publishToast.hidden = true;
+    }, 4000);
   }
 
   function setToast(kind, detail) {
@@ -1053,6 +1281,17 @@
     if (linksDialog.open) linksDialog.close();
   }
 
+  function openProfileDialog() {
+    pName.value = profile.name || '';
+    pLead.value = profile.lead || '';
+    profileDialog.showModal();
+    requestAnimationFrame(() => pName.focus());
+  }
+
+  function closeProfileDialog() {
+    if (profileDialog.open) profileDialog.close();
+  }
+
   /* Events */
 
   langSelect.addEventListener('change', () => {
@@ -1271,6 +1510,38 @@
     if (event.target === linksDialog) closeLinksDialog();
   });
 
+  profileBtn.addEventListener('click', openProfileDialog);
+
+  profileForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    profile = { name: pName.value.trim(), lead: pLead.value.trim() };
+    saveProfile();
+    closeProfileDialog();
+    render();
+    schedulePublish();
+  });
+
+  profileCancelBtn.addEventListener('click', closeProfileDialog);
+  profileDialog.addEventListener('click', (event) => {
+    if (event.target === profileDialog) closeProfileDialog();
+  });
+
+  folderBtn.addEventListener('click', async () => {
+    if (!folderSupported()) {
+      flashToast(t('folderUnsupported'), true);
+      return;
+    }
+    try {
+      dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+      await fsSet(FS_KEY, dirHandle);
+      const ok = await writeFolderContent(true);
+      flashToast(ok ? t('folderSaved') : t('folderError'), !ok);
+    } catch (error) {
+      if (error && error.name === 'AbortError') return;
+      flashToast(t('folderError') + ' ' + (error && error.message ? error.message : ''), true);
+    }
+  });
+
   githubBtn.addEventListener('click', () => {
     ghError.hidden = true;
     ghStatus.hidden = true;
@@ -1367,13 +1638,20 @@
 
   /* Start */
 
-  const saved = loadSavedSettings();
-  state.lang = (saved && saved.lang) || detectLang();
-  state.perf = (saved && saved.perf) || detectPerf();
+  async function start() {
+    const saved = loadSavedSettings();
+    state.lang = (saved && saved.lang) || detectLang();
+    state.perf = (saved && saved.perf) || detectPerf();
 
-  langSelect.value = state.lang;
-  perfSelect.value = state.perf;
-  applyPerf();
-  render();
-  translateVisible();
+    langSelect.value = state.lang;
+    perfSelect.value = state.perf;
+    applyPerf();
+
+    await initFolder();
+
+    render();
+    translateVisible();
+  }
+
+  start();
 })();
