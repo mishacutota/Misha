@@ -6,10 +6,6 @@
   const LINKS_KEY = 'mk-portfolio-links-v1';
   const UNLOCK_KEY = 'mk-portfolio-unlocked';
   const GH_KEY = 'mk-portfolio-github-v1';
-  const PROFILE_KEY = 'mk-portfolio-profile-v1';
-  const FS_DB = 'mk-portfolio-fs';
-  const FS_STORE = 'handles';
-  const FS_KEY = 'project';
   const PASSWORD_HASH = 'aa343676b23e4e6b8d118a70bf33f3f4e81bc9c2388327e1ee56e06ac19594b5';
   const TRANSLATE_API = 'https://api.mymemory.translated.net/get';
   const TABS = ['programs', 'designs', 'videos'];
@@ -18,8 +14,8 @@
 
   const I18N = {
     ru: {
-      pageTitle: 'Misha Cutora — портфолио',
-      name: 'Misha Cutora',
+      pageTitle: 'Миша Кутора — портфолио',
+      name: 'Миша Кутора',
       heroKicker: 'Привет, я',
       lead: 'Вайб-кодер, дизайнер и ютубер. Собираю продукты от идеи до релиза и показываю процесс.',
       statProjects: '10+ проектов',
@@ -55,16 +51,7 @@
       save: 'Сохранить',
       cancel: 'Отмена',
       confirmDelete: 'Удалить эту запись?',
-      footer: '© 2026 Misha Cutora',
-      folderButton: 'Папка',
-      profileButton: 'Профиль',
-      profileTitle: 'Профиль',
-      profileHint: 'Имя и подпись сохранятся в файле content.js.',
-      fieldName: 'Имя',
-      fieldLead: 'Подпись под именем',
-      folderSaved: 'Сохранил в content.js',
-      folderError: 'Не сохранилось в папке:',
-      folderUnsupported: 'Нужен Chrome или Edge.',
+      footer: '© 2026 Миша Кутора',
       editLinks: 'Изменить ссылки',
       linksTitle: 'Ссылки',
       fieldDiscord: 'Discord',
@@ -85,24 +72,24 @@
       unlock: 'Открыть',
       exportContent: 'Скачать content.js',
       github: 'GitHub',
-      ghTitle: 'Публикация на GitHub',
-      ghHint: 'Сайт сохранит content.js прямо в репозиторий. Нужен токен с правом Contents: Read and write. Токен хранится только в этом браузере.',
+      ghTitle: 'Сохранение в GitHub',
+      ghHint: 'Вставьте один раз токен с правом Contents: Read and write. Дальше сайт сам заменит content.js в репозитории после каждой правки. Токен хранится только в этом браузере.',
       ghOwner: 'Владелец',
       ghRepo: 'Репозиторий',
       ghBranch: 'Ветка',
       ghPath: 'Файл',
       ghToken: 'Токен GitHub',
       ghTokenHelp: 'Создать токен с доступом Contents: Read and write',
-      ghConnect: 'Проверить и сохранить',
+      ghConnect: 'Подключить',
       ghDisconnect: 'Отключить',
       ghChecking: 'Проверяю доступ…',
       ghConnected: 'Подключено',
       ghDisconnected: 'Отключено',
       ghFillAll: 'Заполните владельца, репозиторий и токен.',
       ghError: 'Не получилось:',
-      publishing: 'Публикую в GitHub…',
-      published: 'Опубликовано в GitHub',
-      publishFailed: 'Ошибка публикации:',
+      publishing: 'Сохраняю content.js…',
+      published: 'Сохранил content.js в GitHub',
+      publishFailed: 'Не сохранилось:',
       tags: { programs: 'Программа', designs: 'Дизайн', videos: 'Видео' },
     },
     en: {
@@ -144,15 +131,6 @@
       cancel: 'Cancel',
       confirmDelete: 'Delete this entry?',
       footer: '© 2026 Misha Cutora',
-      folderButton: 'Folder',
-      profileButton: 'Profile',
-      profileTitle: 'Profile',
-      profileHint: 'The name and tagline are saved to content.js.',
-      fieldName: 'Name',
-      fieldLead: 'Tagline',
-      folderSaved: 'Saved to content.js',
-      folderError: 'Folder save failed:',
-      folderUnsupported: 'Use Chrome or Edge.',
       editLinks: 'Edit links',
       linksTitle: 'Links',
       fieldDiscord: 'Discord',
@@ -173,29 +151,29 @@
       unlock: 'Unlock',
       exportContent: 'Download content.js',
       github: 'GitHub',
-      ghTitle: 'Publish to GitHub',
-      ghHint: 'The site will save content.js to your repository. You need a token with Contents: Read and write. The token is stored only in this browser.',
+      ghTitle: 'Save to GitHub',
+      ghHint: 'Paste a token with Contents: Read and write once. After that the site replaces content.js in your repository after every change. The token is stored only in this browser.',
       ghOwner: 'Owner',
       ghRepo: 'Repository',
       ghBranch: 'Branch',
       ghPath: 'File',
       ghToken: 'GitHub token',
       ghTokenHelp: 'Create a token with Contents: Read and write',
-      ghConnect: 'Check and save',
+      ghConnect: 'Connect',
       ghDisconnect: 'Disconnect',
       ghChecking: 'Checking access…',
       ghConnected: 'Connected',
       ghDisconnected: 'Disconnected',
       ghFillAll: 'Fill in the owner, repository and token.',
       ghError: 'Failed:',
-      publishing: 'Publishing to GitHub…',
-      published: 'Published to GitHub',
-      publishFailed: 'Publish failed:',
+      publishing: 'Saving content.js…',
+      published: 'Saved content.js to GitHub',
+      publishFailed: 'Save failed:',
       tags: { programs: 'Program', designs: 'Design', videos: 'Video' },
     },
     uk: {
-      pageTitle: 'Misha Cutora — портфоліо',
-      name: 'Misha Cutora',
+      pageTitle: 'Міша Кутора — портфоліо',
+      name: 'Міша Кутора',
       heroKicker: 'Привіт, я',
       lead: 'Вайб-кодер, дизайнер і ютубер. Збираю продукти від ідеї до релізу та показую процес.',
       statProjects: '10+ проєктів',
@@ -231,16 +209,7 @@
       save: 'Зберегти',
       cancel: 'Скасувати',
       confirmDelete: 'Видалити цей запис?',
-      footer: '© 2026 Misha Cutora',
-      folderButton: 'Папка',
-      profileButton: 'Профіль',
-      profileTitle: 'Профіль',
-      profileHint: 'Імʼя та підпис збережуться у файлі content.js.',
-      fieldName: 'Імʼя',
-      fieldLead: 'Підпис під імʼям',
-      folderSaved: 'Зберіг у content.js',
-      folderError: 'Не збереглося в папці:',
-      folderUnsupported: 'Потрібен Chrome або Edge.',
+      footer: '© 2026 Міша Кутора',
       editLinks: 'Змінити посилання',
       linksTitle: 'Посилання',
       fieldDiscord: 'Discord',
@@ -261,24 +230,24 @@
       unlock: 'Відкрити',
       exportContent: 'Завантажити content.js',
       github: 'GitHub',
-      ghTitle: 'Публікація на GitHub',
-      ghHint: 'Сайт збереже content.js прямо в репозиторій. Потрібен токен із правом Contents: Read and write. Токен зберігається лише в цьому браузері.',
+      ghTitle: 'Збереження в GitHub',
+      ghHint: 'Вставте один раз токен із правом Contents: Read and write. Далі сайт сам замінить content.js у репозиторії після кожної правки. Токен зберігається лише в цьому браузері.',
       ghOwner: 'Власник',
       ghRepo: 'Репозиторій',
       ghBranch: 'Гілка',
       ghPath: 'Файл',
       ghToken: 'Токен GitHub',
       ghTokenHelp: 'Створити токен із доступом Contents: Read and write',
-      ghConnect: 'Перевірити й зберегти',
+      ghConnect: 'Підключити',
       ghDisconnect: 'Відключити',
       ghChecking: 'Перевіряю доступ…',
       ghConnected: 'Підключено',
       ghDisconnected: 'Відключено',
       ghFillAll: 'Заповніть власника, репозиторій і токен.',
       ghError: 'Не вийшло:',
-      publishing: 'Публікую в GitHub…',
-      published: 'Опубліковано в GitHub',
-      publishFailed: 'Помилка публікації:',
+      publishing: 'Зберігаю content.js…',
+      published: 'Зберіг content.js у GitHub',
+      publishFailed: 'Не збереглося:',
       tags: { programs: 'Програма', designs: 'Дизайн', videos: 'Відео' },
     },
   };
@@ -361,13 +330,6 @@
   const ghDisconnect = $('#ghDisconnect');
   const ghCancel = $('#ghCancel');
   const publishToast = $('#publishToast');
-  const folderBtn = $('#folderBtn');
-  const profileBtn = $('#profileBtn');
-  const profileDialog = $('#profileDialog');
-  const profileForm = $('#profileForm');
-  const pName = $('#pName');
-  const pLead = $('#pLead');
-  const profileCancelBtn = $('#profileCancelBtn');
 
   const state = {
     lang: 'ru',
@@ -378,10 +340,7 @@
 
   let items = loadItems();
   let links = loadLinks();
-  let profile = loadProfile();
   let gh = loadGh();
-  let dirHandle = null;
-  let folderTimer = 0;
   let editIndex = null;
   let publishing = false;
   let pendingPublish = false;
@@ -434,13 +393,6 @@
     };
   }
 
-  function normalizeProfile(raw) {
-    return {
-      name: raw && typeof raw.name === 'string' ? raw.name : '',
-      lead: raw && typeof raw.lead === 'string' ? raw.lead : '',
-    };
-  }
-
   function readItemsRaw(raw) {
     const result = {};
     for (const tab of TABS) {
@@ -471,18 +423,6 @@
     const site = window.SITE_CONTENT;
     if (site && site.links && typeof site.links === 'object') return normalizeLinks(site.links);
     return { ...DEFAULT_LINKS };
-  }
-
-  function loadProfile() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
-      if (raw && typeof raw === 'object') return normalizeProfile(raw);
-    } catch (error) {
-      /* ignore broken storage */
-    }
-    const site = window.SITE_CONTENT;
-    if (site && site.profile && typeof site.profile === 'object') return normalizeProfile(site.profile);
-    return { name: '', lead: '' };
   }
 
   function loadSavedSettings() {
@@ -527,16 +467,7 @@
     } catch (error) {
       /* storage may be full or blocked */
     }
-    scheduleFolderWrite();
-  }
-
-  function saveProfile() {
-    try {
-      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-    } catch (error) {
-      /* storage may be full or blocked */
-    }
-    scheduleFolderWrite();
+    schedulePublish();
   }
 
   function saveSettings() {
@@ -553,7 +484,7 @@
     } catch (error) {
       /* storage may be full or blocked */
     }
-    scheduleFolderWrite();
+    schedulePublish();
   }
 
   function t(key) {
@@ -581,25 +512,10 @@
     document.documentElement.dataset.perf = state.perf;
   }
 
-  function applyProfile() {
-    if (profile.name) {
-      const nameEl = $('.hero-name');
-      if (nameEl) nameEl.textContent = profile.name;
-      const suffix = state.lang === 'en' ? 'portfolio' : state.lang === 'uk' ? 'портфоліо' : 'портфолио';
-      document.title = profile.name + ' — ' + suffix;
-    }
-    if (profile.lead) {
-      const leadEl = $('.hero-lead');
-      if (leadEl) leadEl.textContent = profile.lead;
-    }
-  }
-
   function syncEditMode() {
     document.body.classList.toggle('is-editing', state.editing);
     addBtn.hidden = !state.editing;
     githubBtn.hidden = !state.editing;
-    folderBtn.hidden = !state.editing;
-    profileBtn.hidden = !state.editing;
     editLinksBtn.hidden = !state.editing;
     editToggle.textContent = t(state.editing ? 'done' : 'edit');
     editToggle.setAttribute('aria-pressed', String(state.editing));
@@ -773,7 +689,6 @@
 
   function render() {
     applyLanguage();
-    applyProfile();
     renderTabs();
     renderGrid();
     renderSocials();
@@ -809,138 +724,7 @@
   }
 
   function contentScript() {
-    return 'window.SITE_CONTENT = ' + JSON.stringify({ profile, items, links }, null, 2) + ';\n';
-  }
-
-  function parseContentScript(text) {
-    const start = text.indexOf('{');
-    const end = text.lastIndexOf('}');
-    if (start < 0 || end <= start) return null;
-    try {
-      return JSON.parse(text.slice(start, end + 1));
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function applySiteContent(data) {
-    if (!data || typeof data !== 'object') return;
-    if (data.items && typeof data.items === 'object') items = readItemsRaw(data.items);
-    if (data.links && typeof data.links === 'object') links = normalizeLinks(data.links);
-    if (data.profile && typeof data.profile === 'object') profile = normalizeProfile(data.profile);
-  }
-
-  /* Local folder autosave (File System Access API) */
-
-  function folderSupported() {
-    return typeof window.showDirectoryPicker === 'function';
-  }
-
-  function fsDb() {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) {
-        reject(new Error('no indexedDB'));
-        return;
-      }
-      const req = window.indexedDB.open(FS_DB, 1);
-      req.onupgradeneeded = () => {
-        if (!req.result.objectStoreNames.contains(FS_STORE)) req.result.createObjectStore(FS_STORE);
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function fsGet(key) {
-    try {
-      const db = await fsDb();
-      return await new Promise((resolve) => {
-        const req = db.transaction(FS_STORE, 'readonly').objectStore(FS_STORE).get(key);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => resolve(null);
-      });
-    } catch (error) {
-      return null;
-    }
-  }
-
-  async function fsSet(key, value) {
-    try {
-      const db = await fsDb();
-      return await new Promise((resolve) => {
-        const tx = db.transaction(FS_STORE, 'readwrite');
-        tx.objectStore(FS_STORE).put(value, key);
-        tx.oncomplete = () => resolve(true);
-        tx.onerror = () => resolve(false);
-      });
-    } catch (error) {
-      return false;
-    }
-  }
-
-  async function allowDir(handle, ask) {
-    if (!handle || typeof handle.queryPermission !== 'function') return false;
-    try {
-      if (await handle.queryPermission({ mode: 'readwrite' }) === 'granted') return true;
-      if (!ask) return false;
-      return await handle.requestPermission({ mode: 'readwrite' }) === 'granted';
-    } catch (error) {
-      return false;
-    }
-  }
-
-  async function writeFolderContent(ask) {
-    if (!dirHandle) return false;
-    if (!(await allowDir(dirHandle, ask))) return false;
-    try {
-      const fileHandle = await dirHandle.getFileHandle('content.js', { create: true });
-      const writable = await fileHandle.createWritable();
-      await writable.write(contentScript());
-      await writable.close();
-      return true;
-    } catch (error) {
-      return false;
-    }
-  }
-
-  async function readFolderContent() {
-    if (!dirHandle) return null;
-    try {
-      const fileHandle = await dirHandle.getFileHandle('content.js');
-      const file = await fileHandle.getFile();
-      const text = await file.text();
-      return parseContentScript(text);
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function scheduleFolderWrite() {
-    if (!dirHandle) return;
-    clearTimeout(folderTimer);
-    folderTimer = window.setTimeout(async () => {
-      const ok = await writeFolderContent(false);
-      if (ok) flashToast(t('folderSaved'), false);
-    }, 600);
-  }
-
-  async function initFolder() {
-    if (!folderSupported()) return;
-    const handle = await fsGet(FS_KEY);
-    if (!handle) return;
-    dirHandle = handle;
-    if (!(await allowDir(handle, false))) return;
-
-    let saved = false;
-    try {
-      saved = !!localStorage.getItem(ITEMS_KEY);
-    } catch (error) {
-      saved = false;
-    }
-    if (saved) return;
-
-    const data = await readFolderContent();
-    if (data) applySiteContent(data);
+    return 'window.SITE_CONTENT = ' + JSON.stringify({ items, links }, null, 2) + ';\n';
   }
 
   function toBase64(text) {
@@ -963,16 +747,6 @@
     return 'https://api.github.com/repos/'
       + encodeURIComponent(gh.owner) + '/'
       + encodeURIComponent(gh.repo) + '/contents/' + path;
-  }
-
-  function flashToast(text, isError) {
-    clearTimeout(toastTimer);
-    publishToast.hidden = false;
-    publishToast.className = 'toast' + (isError ? ' is-error' : ' is-ok');
-    publishToast.textContent = text;
-    toastTimer = window.setTimeout(() => {
-      publishToast.hidden = true;
-    }, 4000);
   }
 
   function setToast(kind, detail) {
@@ -1281,17 +1055,6 @@
     if (linksDialog.open) linksDialog.close();
   }
 
-  function openProfileDialog() {
-    pName.value = profile.name || '';
-    pLead.value = profile.lead || '';
-    profileDialog.showModal();
-    requestAnimationFrame(() => pName.focus());
-  }
-
-  function closeProfileDialog() {
-    if (profileDialog.open) profileDialog.close();
-  }
-
   /* Events */
 
   langSelect.addEventListener('change', () => {
@@ -1510,38 +1273,6 @@
     if (event.target === linksDialog) closeLinksDialog();
   });
 
-  profileBtn.addEventListener('click', openProfileDialog);
-
-  profileForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    profile = { name: pName.value.trim(), lead: pLead.value.trim() };
-    saveProfile();
-    closeProfileDialog();
-    render();
-    schedulePublish();
-  });
-
-  profileCancelBtn.addEventListener('click', closeProfileDialog);
-  profileDialog.addEventListener('click', (event) => {
-    if (event.target === profileDialog) closeProfileDialog();
-  });
-
-  folderBtn.addEventListener('click', async () => {
-    if (!folderSupported()) {
-      flashToast(t('folderUnsupported'), true);
-      return;
-    }
-    try {
-      dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-      await fsSet(FS_KEY, dirHandle);
-      const ok = await writeFolderContent(true);
-      flashToast(ok ? t('folderSaved') : t('folderError'), !ok);
-    } catch (error) {
-      if (error && error.name === 'AbortError') return;
-      flashToast(t('folderError') + ' ' + (error && error.message ? error.message : ''), true);
-    }
-  });
-
   githubBtn.addEventListener('click', () => {
     ghError.hidden = true;
     ghStatus.hidden = true;
@@ -1638,7 +1369,7 @@
 
   /* Start */
 
-  async function start() {
+  function start() {
     const saved = loadSavedSettings();
     state.lang = (saved && saved.lang) || detectLang();
     state.perf = (saved && saved.perf) || detectPerf();
@@ -1646,8 +1377,6 @@
     langSelect.value = state.lang;
     perfSelect.value = state.perf;
     applyPerf();
-
-    await initFolder();
 
     render();
     translateVisible();
