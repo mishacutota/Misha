@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru" data-perf="balanced">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0e">
+  <title>Misha Cutora — портфолио</title>
+  <meta name="description" content="Портфолио Misha Cutora: программы, дизайны и видео.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23080a0e'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%234cc9ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="settings">
+    <label class="setting">
+      <span class="setting-label" data-i18n="langLabel">Язык</span>
+      <select id="langSelect">
+        <option value="ru" data-i18n="langRu">Русский</option>
+        <option value="en" data-i18n="langEn">English</option>
+        <option value="uk" data-i18n="langUk">Українська</option>
+      </select>
+    </label>
+    <label class="setting">
+      <span class="setting-label" data-i18n="perfLabel">Производительность</span>
+      <select id="perfSelect">
+        <option value="optimized" data-i18n="perfOptimized">Оптимизировано</option>
+        <option value="balanced" data-i18n="perfBalanced">Баланс</option>
+        <option value="appearance" data-i18n="perfAppearance">Внешний вид</option>
+      </select>
+    </label>
+  </div>
+
+  <main>
+    <section class="hero">
+      <p class="hero-kicker" data-i18n="heroKicker">Привет, я</p>
+      <h1 class="hero-name" data-i18n="name">Misha Cutora</h1>
+      <p class="hero-lead" data-i18n="lead">Вайб-кодер, дизайнер и ютубер. Собираю продукты от идеи до релиза и показываю процесс.</p>
+      <ul class="hero-stats">
+        <li><span class="dot" aria-hidden="true"></span><span data-i18n="statProjects">10+ проектов</span></li>
+        <li><span class="dot" aria-hidden="true"></span><span data-i18n="statYears">2+ года вайб-кодинга</span></li>
+        <li><span class="dot" aria-hidden="true"></span><span data-i18n="statRole">Ютубер и дизайнер</span></li>
+      </ul>
+      <a class="scroll-cue" href="#work">
+        <span data-i18n="scrollCue">Ниже — работы</span>
+        <span class="cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <section class="work" id="work">
+      <div class="work-head">
+        <div class="tabs" role="tablist" aria-label="Portfolio sections">
+          <button class="tab is-active" role="tab" data-tab="programs" aria-selected="true">
+            <span data-i18n="tabPrograms">Все мои программы</span>
+            <span class="tab-count">0</span>
+          </button>
+          <button class="tab" role="tab" data-tab="designs" aria-selected="false">
+            <span data-i18n="tabDesigns">Все мои дизайны</span>
+            <span class="tab-count">0</span>
+          </button>
+          <button class="tab" role="tab" data-tab="videos" aria-selected="false">
+            <span data-i18n="tabVideos">Все мои видео</span>
+            <span class="tab-count">0</span>
+          </button>
+        </div>
+        <div class="work-actions">
+          <button id="editToggle" class="btn btn-ghost" type="button" aria-pressed="false">Редактировать</button>
+          <button id="addBtn" class="btn btn-solid" type="button" hidden data-i18n="add">Добавить</button>
+          <button id="githubBtn" class="btn btn-ghost" type="button" hidden data-i18n="github">GitHub</button>
+        </div>
+      </div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-copy" data-i18n="footer">© 2026 Misha Cutora</span>
+    <div class="socials">
+      <a class="social" id="socialDiscord" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+        <span>Discord</span>
+      </a>
+      <a class="social" id="socialEmail" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+          <path d="m3.5 7.5 8.5 6 8.5-6"/>
+        </svg>
+        <span>E-mail</span>
+      </a>
+      <a class="social" id="socialYoutube" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/>
+        </svg>
+        <span>YouTube</span>
+      </a>
+      <button class="social social-edit" id="editLinksBtn" type="button" data-i18n="editLinks" hidden>Изменить ссылки</button>
+    </div>
+  </footer>
+
+  <dialog id="entryDialog" class="dialog">
+    <form id="entryForm" autocomplete="off">
+      <h2 id="dialogTitle">Новая запись</h2>
+      <label class="field">
+        <span data-i18n="fieldTitle">Название</span>
+        <input id="fTitle" type="text" maxlength="80" required>
+      </label>
+      <label class="field">
+        <span data-i18n="fieldDesc">Описание</span>
+        <textarea id="fDesc" rows="3" maxlength="240"></textarea>
+      </label>
+      <div class="field">
+        <span data-i18n="fieldIcon">Иконка (эмодзи или ссылка)</span>
+        <div class="icon-editor">
+          <span class="icon-preview" id="iconPreview" aria-hidden="true"></span>
+          <input id="fIcon" type="text" maxlength="300" placeholder="🚀 / https://…">
+          <button type="button" class="btn btn-ghost btn-small" id="uploadIconBtn" data-i18n="uploadImage">Загрузить</button>
+        </div>
+        <button type="button" class="btn-link" id="removeIconImageBtn" data-i18n="removeImage" hidden>Удалить картинку</button>
+        <input id="fIconFile" type="file" accept="image/*" hidden>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span data-i18n="fieldTag">Тег</span>
+          <input id="fTag" type="text" maxlength="24">
+        </label>
+        <label class="field">
+          <span data-i18n="fieldLink">Ссылка (необязательно)</span>
+          <input id="fLink" type="text" maxlength="300" placeholder="https://">
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button id="cancelBtn" class="btn btn-ghost" type="button" data-i18n="cancel">Отмена</button>
+        <button class="btn btn-solid" type="submit" data-i18n="save">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="cropDialog" class="dialog">
+    <form id="cropForm">
+      <h2 data-i18n="cropTitle">Обрезать картинку</h2>
+      <p class="dialog-text" data-i18n="cropHint">Двигайте картинку мышкой и меняйте размер.</p>
+      <div class="crop-stage" id="cropStage">
+        <img id="cropImage" alt="">
+        <span class="crop-grid" aria-hidden="true"></span>
+      </div>
+      <label class="field crop-zoom">
+        <span data-i18n="cropZoom">Размер</span>
+        <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1">
+      </label>
+      <div class="dialog-actions">
+        <button id="cropCancelBtn" class="btn btn-ghost" type="button" data-i18n="cancel">Отмена</button>
+        <button class="btn btn-solid" type="submit" data-i18n="apply">Применить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="passwordDialog" class="dialog dialog-small">
+    <form id="passwordForm">
+      <h2 data-i18n="passwordTitle">Редактор закрыт</h2>
+      <p class="dialog-text" data-i18n="passwordHint">Введите пароль, чтобы менять записи.</p>
+      <label class="field">
+        <span data-i18n="passwordLabel">Пароль</span>
+        <input id="passwordInput" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" id="passwordError" data-i18n="passwordWrong" hidden>Неверный пароль.</p>
+      <div class="dialog-actions">
+        <button id="passwordCancelBtn" class="btn btn-ghost" type="button" data-i18n="cancel">Отмена</button>
+        <button class="btn btn-solid" type="submit" data-i18n="unlock">Открыть</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="linksDialog" class="dialog">
+    <form id="linksForm" autocomplete="off">
+      <h2 data-i18n="linksTitle">Ссылки</h2>
+      <label class="field">
+        <span data-i18n="fieldDiscord">Discord</span>
+        <input id="lDiscord" type="text" maxlength="300" placeholder="https://discord.gg/…">
+      </label>
+      <label class="field">
+        <span data-i18n="fieldEmail">E-mail</span>
+        <input id="lEmail" type="text" maxlength="300" placeholder="hello@example.com">
+      </label>
+      <label class="field">
+        <span data-i18n="fieldYoutube">YouTube</span>
+        <input id="lYoutube" type="text" maxlength="300" placeholder="https://youtube.com/@…">
+      </label>
+      <div class="dialog-actions">
+        <button id="linksCancelBtn" class="btn btn-ghost" type="button" data-i18n="cancel">Отмена</button>
+        <button class="btn btn-solid" type="submit" data-i18n="save">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="githubDialog" class="dialog">
+    <form id="githubForm" autocomplete="off">
+      <h2 data-i18n="ghTitle">Публикация на GitHub</h2>
+      <p class="dialog-text" data-i18n="ghHint">Сайт сохранит content.js прямо в репозиторий. Нужен токен с правом Contents: Read and write. Токен хранится только в этом браузере.</p>
+      <div class="field-row">
+        <label class="field">
+          <span data-i18n="ghOwner">Владелец</span>
+          <input id="ghOwner" type="text" maxlength="80" placeholder="mishacutora">
+        </label>
+        <label class="field">
+          <span data-i18n="ghRepo">Репозиторий</span>
+          <input id="ghRepo" type="text" maxlength="100" placeholder="portfolio">
+        </label>
+      </div>
+      <div class="field-row">
+        <label class="field">
+          <span data-i18n="ghBranch">Ветка</span>
+          <input id="ghBranch" type="text" maxlength="100" placeholder="main">
+        </label>
+        <label class="field">
+          <span data-i18n="ghPath">Файл</span>
+          <input id="ghPath" type="text" maxlength="120" placeholder="content.js">
+        </label>
+      </div>
+      <label class="field">
+        <span data-i18n="ghToken">Токен GitHub</span>
+        <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…">
+      </label>
+      <p class="dialog-text">
+        <a class="inline-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" data-i18n="ghTokenHelp">Создать токен с доступом Contents: Read and write</a>
+      </p>
+      <p class="form-error" id="ghError" hidden></p>
+      <p class="form-status" id="ghStatus" hidden></p>
+      <div class="gh-links">
+        <button id="exportBtn" class="btn btn-ghost btn-small" type="button" data-i18n="exportContent">Скачать content.js</button>
+        <button id="ghDisconnect" class="btn btn-ghost btn-small" type="button" data-i18n="ghDisconnect" hidden>Отключить</button>
+      </div>
+      <div class="dialog-actions">
+        <button id="ghCancel" class="btn btn-ghost" type="button" data-i18n="cancel">Отмена</button>
+        <button class="btn btn-solid" type="submit" data-i18n="ghConnect">Проверить и сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="publishToast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
