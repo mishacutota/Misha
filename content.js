@@ -139,8 +139,8 @@ window.SITE_CONTENT = {
     "videos": []
   },
   "links": {
-    "discord": "https://discord.com/",
-    "email": "hello@example.com",
-    "youtube": "https://www.youtube.com/"
+    "discord": "https://discord.gg/9mpD69eSx2",
+    "email": "mishacutorawork@gmail.com",
+    "youtube": "https://www.youtube.com/@misha_cutora"
   }
 };
